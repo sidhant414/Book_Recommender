@@ -1,0 +1,39 @@
+artifacts_root: artifacts
+
+data_ingestion:
+  root_dir: artifacts/dataset/raw_data
+  # BX-Books dataset hosted on GitHub (Book-Crossing dataset)
+  source_url: "https://github.com/jabagawe/book-recommendation-data/archive/refs/heads/main.zip"
+  local_data_file: artifacts/dataset/raw_data/data.zip
+  unzip_dir: artifacts/dataset/ingested_data
+
+data_validation:
+  root_dir: artifacts/dataset/clean_data
+  ingested_data_dir: artifacts/dataset/ingested_data
+  books_file: BX-Books.csv
+  ratings_file: BX-Book-Ratings.csv
+  min_user_ratings: 200
+  min_book_ratings: 50
+  clean_data_file: artifacts/dataset/clean_data/clean_data.csv
+
+data_transformation:
+  root_dir: artifacts/dataset/transformed_data
+  clean_data_file: artifacts/dataset/clean_data/clean_data.csv
+  book_pivot_file: artifacts/serialized_objects/book_pivot.pkl
+  book_names_file: artifacts/serialized_objects/book_names.pkl
+  final_rating_file: artifacts/serialized_objects/final_rating.pkl
+
+model_trainer:
+  root_dir: artifacts/trained_model
+  book_pivot_file: artifacts/serialized_objects/book_pivot.pkl
+  model_file: artifacts/trained_model/model.pkl
+  n_neighbors: 6
+  algorithm: brute
+  metric: cosine
+
+model_recommendation:
+  model_file: artifacts/trained_model/model.pkl
+  book_pivot_file: artifacts/serialized_objects/book_pivot.pkl
+  final_rating_file: artifacts/serialized_objects/final_rating.pkl
+  book_names_file: artifacts/serialized_objects/book_names.pkl
+  n_recommendations: 5
